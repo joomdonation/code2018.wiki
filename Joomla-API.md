@@ -41,3 +41,39 @@ echo  JUri::getInstance()->toString();
 ```
 
 Thông thường các hàm liên quan đến url được sử dụng để lấy về url rồi nối với url link đến resource như thuộc tính src của thẻ img, link tới file css, js. Trong trường hợp này, nên sử dụng relative url thay vì absolute url
+
+## Add component's javascript, css file
+1. Add javascript file
+```php
+$document = JFactory::getDocument();
+$rootUri  = JUri::root(true);
+$document->addScript($rootUri . '/media/com_code/assets/js/code.js');
+```
+2. Add css file
+```php
+$document = JFactory::getDocument();
+$rootUri  = JUri::root(true);
+$document->addScript($rootUri . '/media/com_code/assets/css/style.css');
+```
+
+3. Add inline javascript code
+```php
+$script = '
+		var a = 1;
+		var b= 2;
+		var total  = a + b;
+		alert(total);
+	';
+$document = JFactory::getDocument();
+$document->addScriptDeclaration(
+	$script
+);
+```
+4. Add inline css
+```php
+$css = '
+	.btn {background: red};
+';
+$document = JFactory::getDocument();
+$document->addStyleDeclaration($css);
+```
