@@ -1,4 +1,4 @@
-## CONSTANT
+## Path constants
 
 1. Absolute path to root folder của site: JPATH_ROOT
 ```php
