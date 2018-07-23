@@ -13,3 +13,31 @@ echo JPATH_ADMINISTRATOR; // Hiển thị D:\www\joomla\administrator
 4. Đường dẫn tuyệt đối đến root folder của component hiện tại: JPATH_COMPONENT. Nếu hằng số này được sử dụng ở fontend, nó sẽ có giá trị dạng D:\www\joomla\components\com_code, nếu ở backend, nó sẽ có dạng D:\www\joomla\administrator\components\com_code. Nhìn chung nên tránh sử dụng hằng số này vì nó không cố định (phụ thuộc vào code của component đang được chạy ở trang hiện tại). Nói chung nên sử dụng JPATH_ROOT . '/components/com_code' hoặc  JPATH_ADMINISTRATOR . '/components/com_code'; thay vì JPATH_COMPONENT
 
 Các constant này thường được sử dụng trong cách lềnh require_once, include_once, require, include để require 1 file php hoặc các lênh liên quan đến đường dẫn đến 1 thư mục trong component như JTable::addIncludePath()......
+
+## Method to get site's urls
+
+1. Lấy full url của site
+```php
+echo JUri::root(); // Hiển thị http://localhost/joomla/
+```
+
+2. Lấy relative url của site
+```php
+echo JUri::root(true); // Hiển thị /joomla
+```
+3. Lấy base url của site (phụ thuộc vào code chạy ở frontend hoặc backend)
+```php
+echo JUri::base(); // Hiển thị http://localhost/joomla/ nếu code được viết ở frontend, http://localhost/joomla/administrator/ nếu code được viết ở backend 
+```
+
+4. Lấy relative base url của site (phụ thuộc vào code chạy ở frontend hoặc backend)
+```php
+echo JUri::base(true); // Hiển thị /joomla nếu code được viết ở frontend, /joomla/administrator nếu code được viết ở backend 
+```
+
+5. Lấy url của trang hiện tại
+```php
+echo  JUri::getInstance()->toString();
+```
+
+Thông thường các hàm liên quan đến url được sử dụng để lấy về url rồi nối với url link đến resource như thuộc tính src của thẻ img, link tới file css, js. Trong trường hợp này, nên sử dụng relative url thay vì absolute url
