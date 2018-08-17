@@ -77,3 +77,54 @@ $css = '
 $document = JFactory::getDocument();
 $document->addStyleDeclaration($css);
 ```
+
+## Joomla user object
+
+1. Get current logged in user object
+```php
+$user = JFactory::getUser();
+```
+2. Check if user logged in or not
+
+```php
+$user = JFactory::getUser();
+
+if ($user->id)
+{
+	echo 'User is not logged in';
+}
+else
+{
+	echo 'User is logged in';
+}
+```
+
+3. Get user information (id, username, name, email)
+```php
+$user = JFactory::getUser();
+
+echo 'ID:' . $user->id;
+echo 'Username:' . $user->username;
+echo 'Name:' . $user->name;
+echo 'Email:' . $user->email;
+``` 
+4. Get user groups
+```php
+$user = JFactory::getUser();
+
+print_r($user->get('groups'));
+```
+5. Get user access levels
+```php
+$user = JFactory::getUser();
+print_r($user->getAuthorisedViewLevels());
+
+print_r($user->getAuthorisedViewLevels());
+
+// Use in query
+$query = $db->getQuery(true)
+	->select('*')
+	->from('#__eb_events')
+	->where('published = 1')
+	->where($db->quoteName('access').' IN ('.implode(',', $user->getAuthorisedViewLevels()).')');
+```
