@@ -117,7 +117,6 @@ print_r($user->get('groups'));
 5. Get user access levels
 ```php
 $user = JFactory::getUser();
-print_r($user->getAuthorisedViewLevels());
 
 print_r($user->getAuthorisedViewLevels());
 
