@@ -127,3 +127,49 @@ $query = $db->getQuery(true)
 	->where('published = 1')
 	->where($db->quoteName('access').' IN ('.implode(',', $user->getAuthorisedViewLevels()).')');
 ```
+
+## Send Emails
+```php
+// From Name and From Email
+$fromName  = 'Ossolution Team';
+$fromEmail = 'services@joomdonation.com';
+
+// Subject and email body
+$subject  = 'This is a test subject';
+$body     = 'This is a <strong>test</strong>. You receive this email from [FIRST_NAME] [LAST_NAME]';
+
+// Sample key-value array use to replace tags in email message
+$replaces = [
+	'first_name' => 'Tuan',
+	'last_name'  => 'Pham Ngoc',
+];
+
+// Create mailer object
+$mailer = JFactory::getMailer();
+$mailer->isHtml(true);
+
+// [Optional] Set From Name and From Email if needed. If not set, from name and from email in global configuration will be used
+$mailer->setSender([$fromEmail, $fromName]);
+
+// [Optional] Replace tags in subject and message if needed
+foreach ($replaces as $key => $value)
+{
+	$subject = str_ireplace('[' . $key . ']', $value, $subject);
+	$body    = str_ireplace('[' . $key . ']', $value, $body);
+}
+
+// [Optional] Add attachment
+$mailer->addAttachment(JPATH_ROOT . '/invoice.pdf');
+
+// [Optional] Add BCC emails
+$mailer->addBcc(['email1@domain.com', 'email2@domain.com']);
+
+// [Optional] Add reply to
+$mailer->addReplyTo('email@domain.com');
+
+// Send email
+$mailer->setSubject($subject)
+	->setBody($body)
+	->addRecipient('tuanpn@joomdonation.com')
+	->Send();
+```
